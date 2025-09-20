@@ -70,8 +70,8 @@ onUnmounted(() => {
 }
 
 .paw {
-  width: 2rem;
-  height: 2rem;
+  width: 2.1rem;
+  height: 2.1rem;
   transform-origin: center; 
 
   &--left {
@@ -82,8 +82,8 @@ onUnmounted(() => {
   }
 
   @include respond-to(lg) {
-    width: 4rem;
-    height: 4rem;
+    width: 4.2rem;
+    height: 4.2rem;
   }
 }
 </style>
