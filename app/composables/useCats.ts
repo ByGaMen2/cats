@@ -1,5 +1,3 @@
-// composables/useCats.ts
-
 export function useCats() {
   const images = ref<string[]>([]);
   const loading = ref(false);
@@ -54,6 +52,9 @@ export function useCats() {
 
   onMounted(async () => {
     await fetchCats(3);
+
+    await nextTick();
+
     setupObserver();
   });
 
@@ -67,8 +68,6 @@ export function useCats() {
     images,
     loading,
     error,
-    hasMore,
-    fetchCats,
-    sentinel, 
+    sentinel,
   };
 }

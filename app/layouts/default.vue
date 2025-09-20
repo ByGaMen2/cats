@@ -8,7 +8,7 @@
         <slot></slot>
       </PageWrapper>
     </main>
-    <PageFooter />
+    <!-- <PageFooter /> -->
   </div>
 </template>
 
@@ -23,7 +23,7 @@ main {
   flex: 1;
 }
 
-:deep(.page-footer) {
-  margin-top: auto;
-}
+// :deep(.page-footer) {
+//   margin-top: auto;
+// }
 </style>

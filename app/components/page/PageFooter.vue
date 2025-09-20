@@ -7,6 +7,5 @@
 </template>
 
 <style scoped lang="scss">
-.page-footer {
-}
+
 </style>

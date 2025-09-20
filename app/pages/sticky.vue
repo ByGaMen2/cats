@@ -3,18 +3,16 @@ const { images, loading, error, sentinel } = useCats();
 </script>
 
 <template>
-  <div>
-    <h2>Бесконечная галерея котов</h2>
+  <div class="sticky-page">
+    <h2 class="sticky-page__heading">Бесконечная галерея котов</h2>
 
     <div v-if="error" class="error">
       {{ error }}
     </div>
 
-    <div class="cat-grid">
-      <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" />
+    <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" />
 
-      <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
-    </div>
+    <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
 
     <div v-if="loading" class="loading">Загружаем ещё котиков...</div>
   </div>
@@ -22,5 +20,8 @@ const { images, loading, error, sentinel } = useCats();
 
 <style scoped lang="scss">
 .sticky-page {
+    &__heading {
+        text-align: center;
+    }
 }
 </style>
