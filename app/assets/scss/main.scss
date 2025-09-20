@@ -1,9 +1,78 @@
+@use "variables" as *;
+@use "mixins" as *;
+@use "sass:map";
 
 * {
   box-sizing: border-box;
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: map.get($font-sizes, "base");
+  line-height: map.get($line-heights, "normal");
+  background-color: color("white");
+  color: color("black");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: map.get($font-weights, "semibold");
+  line-height: map.get($line-heights, "tight");
+  color: color("black");
+}
+
+h1 {
+  font-size: map.get($font-sizes, "3xl");
+  @include respond-to("lg") {
+    font-size: map.get($font-sizes, "4xl");
+  }
+}
+
+h2 {
+  font-size: map.get($font-sizes, "2xl");
+  @include respond-to("lg") {
+    font-size: map.get($font-sizes, "3xl");
+  }
+}
+
+h3 {
+  font-size: map.get($font-sizes, "2xl");
+}
+
+h4 {
+  font-size: map.get($font-sizes, "1xl");
+}
+
+h5 {
+  font-size: map.get($font-sizes, "xl");
+}
+
+h6 {
+  font-size: map.get($font-sizes, "lg");
+}
+
+p {
+  color: color("black");
+}
+
+a {
+  color: color("blue");
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: color("orange");
+  }
 }

@@ -10,14 +10,14 @@
 .page-wrapper {
   width: 100%;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.5rem;
 
   @include respond-to(sm) {
-    padding: 1.5rem;
+    padding: 1rem;
   }
 
   @include respond-to(md) {
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   @include respond-to(lg) {
