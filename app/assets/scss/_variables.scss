@@ -1,0 +1,28 @@
+$breakpoints: (
+  'xs': 0px,
+  'sm': 320px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1440px,
+);
+$colors: (
+  'black': #1a1a1a,
+  'white': #ffffff,
+  'red': #fd1517,
+  'green': #70bf46,
+);
+
+:root {
+  @each $name, $value in $colors {
+    --c-#{$name}: #{$value};
+  }
+  
+}
+
+@function color($name) {
+  @if not map-has-key($colors, $name) {
+    @error "Color `#{$name}` not found in $colors map";
+  }
+  @return var(--c-#{$name});
+}
+
