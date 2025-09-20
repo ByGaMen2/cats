@@ -15,6 +15,8 @@ const { images, loading, error, sentinel } = useCats();
     <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
 
     <div v-if="loading" class="loading">Загружаем ещё котиков...</div>
+
+    <Sticker />
   </div>
 </template>
 
