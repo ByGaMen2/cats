@@ -1,11 +1,7 @@
-<script lang='ts' setup>
-
-</script>
+<script lang="ts" setup></script>
 
 <template>
-    <footer>
-        Footer
-    </footer>
+  <footer><PageWrapper>Спасибо за внимание !</PageWrapper></footer>
 </template>
 
 <style scoped lang="scss">

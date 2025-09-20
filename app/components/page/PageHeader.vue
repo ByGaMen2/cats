@@ -1,13 +1,9 @@
-<script lang='ts' setup>
-
-</script>
+<script lang="ts" setup></script>
 
 <template>
-    <header>
-        Header
-    </header>
+  <header>
+    <PageWrapper>Header</PageWrapper>
+  </header>
 </template>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

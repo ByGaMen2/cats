@@ -1,15 +1,16 @@
-<script lang='ts' setup>
-
-</script>
+<script lang="ts" setup></script>
 
 <template>
-    <PageHeader/>
-    <main>
-        <slot></slot>
-    </main>
-    <PageFooter/>
+  <PageHeader />
+  <main>
+    <PageWrapper>
+      <slot></slot>
+    </PageWrapper>
+  </main>
+  <PageFooter />
 </template>
 
 <style scoped lang="scss">
-
+main {
+}
 </style>
