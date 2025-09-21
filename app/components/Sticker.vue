@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+defineProps<{
+  catCount: number;
+}>();
 
 const scrollY = ref(0)
 const lastScrollY = ref(0)
@@ -36,6 +39,9 @@ onUnmounted(() => {
 
 <template>
   <div class="sticker">
+    <div class="sticker__counter">
+      <p>Загружено котов: {{ catCount }}</p>
+    </div>
     <img
       src="~/assets/images/pawprint-svgrepo-com.svg"
       alt="catPaws"
@@ -67,7 +73,6 @@ onUnmounted(() => {
   z-index: 2;
   cursor: pointer;
   transform: translateY(-50%);
-  
 
   &:hover {
     .paw--left {
@@ -75,12 +80,36 @@ onUnmounted(() => {
     }
 
     .paw--right {
-      transform: translateX(5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg)) rotate(var(--hoverRotate, -10deg)) scale(1.15);
+      transform: translateX(5px) translateY(var(--translateY, 0px))
+        rotate(var(--rotateX, 0deg)) rotate(var(--hoverRotate, -10deg))
+        scale(1.15);
+    }
+
+    .sticker__counter {
+        opacity: 1;
+        transform: translateX(-110%) scale(1);
     }
   }
 
   @include respond-to(lg) {
     right: 20%;
+  }
+}
+
+.sticker__counter {
+  position: absolute;
+  transform: translateY(-50%) translateX(25px) scale(0.8);
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.95);
+  color: color("black");
+  border-radius: 0.5rem;
+  padding: 0 0.4rem ;
+  white-space: nowrap;
+  transition: all 0.3s ease-out;
+  pointer-events: none;
+
+  @include respond-to(lg) {
+    padding: 0.5rem;
   }
 }
 

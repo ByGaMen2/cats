@@ -65,6 +65,10 @@ h6 {
 
 p {
   color: color("black");
+  font-size: map.get($font-sizes, "sm");
+  @include respond-to("lg") {
+    font-size: map.get($font-sizes, "base");
+  }
 }
 
 a {

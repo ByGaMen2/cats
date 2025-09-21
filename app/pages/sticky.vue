@@ -16,7 +16,7 @@ const { images, loading, error, sentinel } = useCats();
 
     <div v-if="loading" class="loading">Загружаем ещё котиков...</div>
 
-    <Sticker />
+    <Sticker :catCount="images.length" />
   </div>
 </template>
 
