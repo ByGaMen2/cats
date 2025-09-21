@@ -68,11 +68,28 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .sticker {
   position: fixed;
-  right: 5%;
+  right: 10%;
   top: 50%;
   z-index: 2;
   cursor: pointer;
   transform: translateY(-50%);
+
+  .paw {
+  width: 1.2rem;
+  height: 1.2rem;
+  transform-origin: center;
+  transition: transform 0.2s ease-out;
+
+  &--left {
+    transform: translateX(-2px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
+  }
+
+  &--right {
+    transform: translateX(2px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
+  }
+
+  
+}
 
   &:hover {
     .paw--left {
@@ -90,13 +107,7 @@ onUnmounted(() => {
         transform: translateX(-110%) scale(1);
     }
   }
-
-  @include respond-to(lg) {
-    right: 20%;
-  }
-}
-
-.sticker__counter {
+  .sticker__counter {
   position: absolute;
   transform: translateY(-50%) translateX(25px) scale(0.8);
   opacity: 0;
@@ -107,29 +118,29 @@ onUnmounted(() => {
   white-space: nowrap;
   transition: all 0.3s ease-out;
   pointer-events: none;
-
-  @include respond-to(lg) {
-    padding: 0.5rem;
-  }
 }
-
-.paw {
-  width: 2.1rem;
-  height: 2.1rem;
-  transform-origin: center;
-  transition: transform 0.2s ease-out;
-
-  &--left {
-    transform: translateX(-5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
+  @include respond-to(md) {
+    right: 12%;
+     .paw {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
   }
-
-  &--right {
-    transform: translateX(5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
-  }
-
   @include respond-to(lg) {
-    width: 4.2rem;
-    height: 4.2rem;
+    .sticker__counter {
+        padding: 0.5rem;
+    }
+    .paw {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+  }
+  @include respond-to(xl) {
+    left: calc(50% + 29rem);
+    .paw {
+        width: 3.2rem;
+        height: 3.2rem;
+    }
   }
 }
 </style>

@@ -22,7 +22,7 @@ watch(loadedCount, (newVal) => {
       {{ error }}
     </div>
 
-    <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" @loaded="onLoaded" />
+    <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" @loaded="onLoaded" :index="index" />
 
     <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
 
@@ -34,8 +34,12 @@ watch(loadedCount, (newVal) => {
 
 <style scoped lang="scss">
 .sticky-page {
+    position: relative;
+    background-image: url(~/assets/images/road.png);
+    background-size: 100%;
     &__heading {
         text-align: center;
+        background-color: color('white');
     }
 }
 </style>

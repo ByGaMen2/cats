@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 defineProps<{
   imageUrl: string;
+  index: number
 }>();
 
 defineEmits<{
@@ -10,7 +11,7 @@ defineEmits<{
 
 <template>
   <div class="cat-block">
-    <p>Вот вам красивая картинка с котом</p>
+    <p>Вот вам красивая картинка с котом № {{ index + 1 }}</p>
     <img :src="imageUrl" alt="Cat image" @load="$emit('loaded')" />
   </div>
 </template>
@@ -21,7 +22,7 @@ defineEmits<{
   text-align: left;
   width: 70%;
   p {
-    text-align: center;
+    text-align: left;
   }
   img {
     height: auto;
