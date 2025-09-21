@@ -21,7 +21,9 @@ const rightTranslateY = computed(() => {
   return isScrollingDown.value ? base : -base
 })
 
-const pawRotateX = computed(() => isScrollingDown.value ? '0deg' : '180deg')
+const pawRotate = computed(() => isScrollingDown.value ? '0deg' : '180deg')
+const hoverRotateLeft = computed(() => isScrollingDown.value ? '10deg' : '-10deg')
+const hoverRotateRight = computed(() => isScrollingDown.value ? '-10deg' : '10deg')
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
@@ -40,7 +42,8 @@ onUnmounted(() => {
       class="paw paw--left"
       :style="{
         '--translateY': `${leftTranslateY}px`,
-        '--rotateX': pawRotateX
+        '--rotateX': pawRotate,
+        '--hoverRotate': hoverRotateLeft
       }"
     />
     <img
@@ -49,7 +52,8 @@ onUnmounted(() => {
       class="paw paw--right"
       :style="{
         '--translateY': `${rightTranslateY}px`,
-        '--rotateX': pawRotateX
+        '--rotateX': pawRotate,
+        '--hoverRotate': hoverRotateRight
       }"
     />
   </div>
@@ -64,15 +68,14 @@ onUnmounted(() => {
   cursor: pointer;
   transform: translateY(-50%);
   
-  transition: transform 0.2s ease;
 
   &:hover {
     .paw--left {
-      transform: translateX(-8px) translateY(var(--translateY, 0px)) rotateX(var(--rotateX, 0deg)) rotate(10deg);
+      transform: translateX(-5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg)) rotate(var(--hoverRotate, 10deg)) scale(1.15);
     }
 
     .paw--right {
-      transform: translateX(8px) translateY(var(--translateY, 0px)) rotateX(var(--rotateX, 0deg)) rotate(-10deg);
+      transform: translateX(5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg)) rotate(var(--hoverRotate, -10deg)) scale(1.15);
     }
   }
 
@@ -85,7 +88,7 @@ onUnmounted(() => {
   width: 2.1rem;
   height: 2.1rem;
   transform-origin: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease-out;
 
   &--left {
     transform: translateX(-5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
