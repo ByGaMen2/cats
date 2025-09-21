@@ -6,6 +6,7 @@ export function useCats() {
   const observerActive = ref(false);
 
   let observer: IntersectionObserver | null = null;
+  let debounceTimer: number | null = null;
 
   async function fetchCats(count: number) {
     if (loading.value) return;
@@ -30,6 +31,16 @@ export function useCats() {
     }
   }
 
+  function debouncedFetchCats(count: number, delay: number = 300) {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+    }
+
+    debounceTimer = window.setTimeout(() => {
+      fetchCats(count);
+    }, delay);
+  }
+
   function setupObserver() {
     if (!sentinel.value) return;
 
@@ -37,13 +48,13 @@ export function useCats() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !loading.value && observerActive.value) {
-            fetchCats(3);
+            debouncedFetchCats(3, 500); 
           }
         });
       },
       {
-        rootMargin: "100px", 
-        threshold: 0.1, 
+        rootMargin: "100px",
+        threshold: 0.1,
       }
     );
 
@@ -61,6 +72,9 @@ export function useCats() {
   onUnmounted(() => {
     if (observer) {
       observer.disconnect();
+    }
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
     }
   });
 
