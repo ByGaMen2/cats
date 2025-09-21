@@ -8,13 +8,12 @@
         <slot></slot>
       </PageWrapper>
     </main>
-    <!-- <PageFooter /> -->
   </div>
 </template>
 
 <style scoped lang="scss">
 .layout {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -22,8 +21,4 @@
 main {
   flex: 1;
 }
-
-// :deep(.page-footer) {
-//   margin-top: auto;
-// }
 </style>
