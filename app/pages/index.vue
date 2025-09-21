@@ -2,7 +2,7 @@
 
 <template>
   <div>
-    <NuxtLink to="/sticky"><h1>Хотите посмотреть на котиков?????</h1></NuxtLink>
+    <h1><NuxtLink to="/sticky">У вас тут показывают котов?</NuxtLink></h1>
   </div>
 </template>
 

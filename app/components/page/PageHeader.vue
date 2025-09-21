@@ -3,10 +3,10 @@
 <template>
   <header class="site-header">
     <PageWrapper>
-      <h1 class="site-header__title">Тестовое задание</h1>
+      <h1 class="site-header__title">Cit Cot</h1>
       <nav class="site-header__nav">
         <NuxtLink to="/" class="site-header__link">Главная</NuxtLink>
-        <NuxtLink to="/sticky" class="site-header__link">Стикер</NuxtLink>
+        <NuxtLink to="/sticky" class="site-header__link">CitCot</NuxtLink>
       </nav>
     </PageWrapper>
   </header>
