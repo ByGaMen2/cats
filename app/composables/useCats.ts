@@ -2,13 +2,13 @@ export function useCats() {
   const images = ref<string[]>([]);
   const loading = ref(false);
   const error = ref<string | null>(null);
-  const hasMore = ref(true);
-  const sentinel = ref<HTMLDivElement | null>(null); 
+  const sentinel = ref<HTMLDivElement | null>(null);
+  const observerActive = ref(false);
 
   let observer: IntersectionObserver | null = null;
 
   async function fetchCats(count: number) {
-    if (loading.value || !hasMore.value) return;
+    if (loading.value) return;
 
     loading.value = true;
     error.value = null;
@@ -36,7 +36,7 @@ export function useCats() {
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !loading.value && hasMore.value) {
+          if (entry.isIntersecting && !loading.value && observerActive.value) {
             fetchCats(3);
           }
         });
@@ -69,5 +69,6 @@ export function useCats() {
     loading,
     error,
     sentinel,
+    observerActive,
   };
 }

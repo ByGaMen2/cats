@@ -3,12 +3,15 @@ defineProps<{
   imageUrl: string;
 }>();
 
+defineEmits<{
+  loaded: [];
+}>();
 </script>
 
 <template>
   <div class="cat-block">
     <p>Вот вам красивая картинка с котом</p>
-    <img :src="imageUrl" alt="Cat image" />
+    <img :src="imageUrl" alt="Cat image" @load="$emit('loaded')" />
   </div>
 </template>
 
@@ -16,7 +19,7 @@ defineProps<{
 .cat-block {
   margin: 1.25rem 0;
   text-align: left;
-  width: 60%;
+  width: 70%;
   p {
     text-align: center;
   }

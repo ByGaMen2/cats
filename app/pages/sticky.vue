@@ -1,5 +1,17 @@
 <script lang="ts" setup>
-const { images, loading, error, sentinel } = useCats();
+const { images, loading, error, sentinel, observerActive } = useCats();
+
+const loadedCount = ref(0);
+
+function onLoaded() {
+  loadedCount.value++;
+}
+
+watch(loadedCount, (newVal) => {
+  if (newVal === images.value.length && images.value.length > 0) {
+    observerActive.value = true;
+  }
+});
 </script>
 
 <template>
@@ -10,7 +22,7 @@ const { images, loading, error, sentinel } = useCats();
       {{ error }}
     </div>
 
-    <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" />
+    <CatBlock v-for="(img, index) in images" :key="index" :imageUrl="img" @loaded="onLoaded" />
 
     <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
 
