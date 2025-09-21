@@ -21,7 +21,7 @@ const rightTranslateY = computed(() => {
   return isScrollingDown.value ? base : -base
 })
 
-const pawScaleY = computed(() => isScrollingDown.value ? 1 : -1)
+const pawRotateX = computed(() => isScrollingDown.value ? '0deg' : '180deg')
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
@@ -40,7 +40,7 @@ onUnmounted(() => {
       class="paw paw--left"
       :style="{
         '--translateY': `${leftTranslateY}px`,
-        '--scaleY': pawScaleY
+        '--rotateX': pawRotateX
       }"
     />
     <img
@@ -49,7 +49,7 @@ onUnmounted(() => {
       class="paw paw--right"
       :style="{
         '--translateY': `${rightTranslateY}px`,
-        '--scaleY': pawScaleY
+        '--rotateX': pawRotateX
       }"
     />
   </div>
@@ -60,9 +60,21 @@ onUnmounted(() => {
   position: fixed;
   right: 5%;
   top: 50%;
-  transform: translateY(-50%);
   z-index: 2;
   cursor: pointer;
+  transform: translateY(-50%);
+  
+  transition: transform 0.2s ease;
+
+  &:hover {
+    .paw--left {
+      transform: translateX(-8px) translateY(var(--translateY, 0px)) rotateX(var(--rotateX, 0deg)) rotate(10deg);
+    }
+
+    .paw--right {
+      transform: translateX(8px) translateY(var(--translateY, 0px)) rotateX(var(--rotateX, 0deg)) rotate(-10deg);
+    }
+  }
 
   @include respond-to(lg) {
     right: 20%;
@@ -72,13 +84,15 @@ onUnmounted(() => {
 .paw {
   width: 2.1rem;
   height: 2.1rem;
-  transform-origin: center; 
+  transform-origin: center;
+  transition: transform 0.2s ease;
 
   &--left {
-    transform:  translateX(-5px) translateY(var(--translateY, 0px)) scaleY(var(--scaleY, 1));
+    transform: translateX(-5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
   }
+
   &--right {
-    transform:  translateX(5px) translateY(var(--translateY, 0px)) scaleY(var(--scaleY, 1));
+    transform: translateX(5px) translateY(var(--translateY, 0px)) rotate(var(--rotateX, 0deg));
   }
 
   @include respond-to(lg) {
